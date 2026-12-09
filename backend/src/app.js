@@ -5,7 +5,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/health.routes.js";
-
+import authRoutes from "./routes/auth.routes.js";
 const app = express();
 
 app.use(helmet());
@@ -20,6 +20,7 @@ app.use(morgan("dev"));
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
 
 app.use("/api/v1", healthRoutes);
+app.use("/api/v1", authRoutes);
 app.use((_req, res) => res.status(404).json({ error: "Route not found" }));
 app.use((err, _req, res, _next) =>
   res.status(err.status || 500).json({ error: err.message })
