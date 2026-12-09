@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthPage } from "./pages/AuthPage";
+import { SellerPage } from "./pages/SellerPage";
 import {
   AdminDashboard,
   CollectorDashboard,
@@ -24,7 +25,7 @@ export default function App() {
           path="/seller"
           element={
             <ProtectedRoute allowedRoles={["seller"]}>
-              <SellerDashboard />
+              <SellerPage />
             </ProtectedRoute>
           }
         />

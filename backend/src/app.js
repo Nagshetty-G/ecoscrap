@@ -6,6 +6,8 @@ import morgan from "morgan";
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import sellerRoutes from "./routes/seller.routes.js";
+app.use("/api/v1", sellerRoutes);
 const app = express();
 
 app.use(helmet());
